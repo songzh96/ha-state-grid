@@ -1,7 +1,9 @@
 # 国家电网 Home Assistant 集成（优化版）
 
 <p align="center">
-  <img src="custom_components/state_grid/brand/icon.png" alt="State Grid" width="128" />
+  <img src="custom_components/state_grid/brand/icon@2x.png" alt="State Grid" width="112" height="112" />
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="assets/home-assistant-logo.png" alt="Home Assistant" width="112" height="112" />
 </p>
 
 [![GitHub release](https://img.shields.io/github/v/release/songzh96/ha-state-grid.svg)](https://github.com/songzh96/ha-state-grid/releases)
@@ -34,20 +36,30 @@ App 通道（app_api.py） ──按刷新间隔灌进推送缓存，网页没�
 - **网页通道是默认的主供数源**（`web_api.py`）：纯 HTTP——不开浏览器、不过验证码，登录标识先用手机号那把，被硬拒（`RK001`）时自动改用你配的**备用邮箱**再登一次，两把都被拒就当天不再试、第二天自己恢复；每发之间隔 0.3-0.5 秒。代价要说清：网页的 bearer 只有约 25 分钟命，所以**每轮都要重登一次**，一天约 2 次登录、7-9 发业务请求。
 - **App 那条即使不是主力也仍然每轮打一次**：这既保住那份 15 天的设备会话（长期不用会过期，重新登录可能撞上"新设备短信"这种集成做不了的验证），也让网页万一挂掉时本轮就有兜底数据。想彻底不发 App 请求的话，把「网页优先」关掉即可回到"App 供数、网页只补格子"的老顺序。
 
+## 🤖 AI Agent 一键安装提示词
+
+如果你正在使用 AI 编程助手（如 Antigravity、Claude Code、Cursor、Codex 等），可以直接复制下面的提示词发给 Agent，让它自动完成安装与检查：
+
+```text
+请帮我在 Home Assistant 中部署国家电网优化版集成 https://github.com/songzh96/ha-state-grid ：
+
+1. 将该仓库中的 `custom_components/state_grid` 安装到我的 Home Assistant 配置目录 `/config/custom_components/state_grid`（保持宿主机原有目录属主和权限，清理旧版 `__pycache__`，不要残留 macOS `._*` 文件）。
+2. 重启 Home Assistant 容器，确认 `state_grid` 无报错加载，且未重复触发 `RK007` 风控日志。
+3. 完成后告诉我如何在 HA 界面（设置 → 设备与服务 → 添加集成 → 国家电网）输入网上国网手机号与密码完成配置（网页纯 HTTP 主通道，无需 OCR/无头浏览器）。全程不要在公开文件或日志里明文输出我的手机号、户号或密码。
+```
+
 ## 安装与升级
 
-### HACS
+### HACS / Home Assistant Marketplace
 
-1. HACS → 集成 → 探索并添加自定义仓库：`https://github.com/tiejiang29/state_grid`，类别 **集成**
+1. 打开 Home Assistant 的 **Marketplace**（或 HACS）→ 添加自定义仓库：`https://github.com/songzh96/ha-state-grid`，类别 **集成**
 2. 下载 → 重启 Home Assistant
 
-**升级**：HACS → 集成 → 国家电网 → 「重新下载」（有新版本时上面会显示当前版本与可用版本）→ **重启 Home Assistant**。
-
-
+**升级**：Marketplace / HACS → 集成 → 国家电网 → 「重新下载」→ **重启 Home Assistant**。
 
 ### 手动
 
-从 [Releases](https://github.com/tiejiang29/state_grid/releases) 下载，把 `custom_components/state_grid/` 整目录覆盖到 HA 配置对应位置，删除 `custom_components/state_grid/__pycache__`，重启 Home Assistant。升级就是同样三步（覆盖 → 清缓存 → 重启）。
+从 [Releases](https://github.com/songzh96/ha-state-grid/releases) 下载，把 `custom_components/state_grid/` 整目录覆盖到 HA 配置对应位置，删除 `custom_components/state_grid/__pycache__`，重启 Home Assistant。升级就是同样三步（覆盖 → 清缓存 → 重启）。
 
 > 用 HACS 装的请不要直接改 `custom_components/state_grid/` 里的文件：「重新下载」是整份覆盖，本地改动会丢。
 
