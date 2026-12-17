@@ -1,0 +1,13 @@
+{
+  "domain": "state_grid",
+  "name": "国家电网",
+  "version": "0.9.17",
+  "documentation": "https://github.com/songzh96/ha-state-grid",
+  "issue_tracker": "https://github.com/songzh96/ha-state-grid/issues",
+  "requirements": [],
+  "codeowners": ["@songzh96", "@tiejiang29"],
+  "config_flow": true,
+  "dependencies": ["webhook"],
+  "iot_class": "cloud_push",
+  "integration_type": "hub"
+}

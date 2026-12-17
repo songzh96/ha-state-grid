@@ -1,0 +1,81 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "State Grid - Account sign-in",
+        "description": "{how_it_works}",
+        "data": {
+          "phone": "Phone number",
+          "password": "Password"
+        },
+        "data_description": {
+          "phone": "The phone number used by the State Grid app",
+          "password": "Only used to derive the md5 digest; the plaintext is never stored or logged"
+        }
+      },
+      "device_verification": {
+        "title": "State Grid - New device check",
+        "description": "{sms_hint}",
+        "data": {
+          "verification_code": "SMS code (6 digits)"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Wrong account or password",
+      "invalid_phone": "Enter a valid phone number",
+      "cannot_connect": "Cannot reach the State Grid servers",
+      "rk001_rate_limit": "This identifier has used up its daily sign-in quota (RK001 rate limit). Try again after 00:00",
+      "app_login_failed": "The App channel did not sign in. Check the [custom_components.state_grid] lines in the Home Assistant log - they carry the server code and message",
+      "new_device_required": "State Grid wants a one-time \"new device\" check, but the SMS could not be sent. Go back one step and submit your password again; if this keeps happening this phone number is being blocked and the integration cannot finish that step",
+      "invalid_verification_code": "The code is wrong or has expired. Go back one step and resubmit your password so State Grid sends a new SMS",
+      "captcha_required": "State Grid asked for a security check at this step (a slider or click captcha; the type code is RKxxx). That check has to be completed by Tencent's web widget, which the App interface cannot do here, so retrying won't make it go away. This is not a wrong password and not your network - the \"network timeout\" wording is the site's generic text for these codes",
+      "web_captcha_required": "After the App channel was asked for that check, the integration retries through the plain-HTTP web channel, which normally never needs a human to solve anything. If that one is asked too, this account currently requires a manual check and the integration cannot do it. Try again the next day, or complete one verification yourself in the State Grid app / on the website first, then add the integration",
+      "web_login_failed": "The App channel was asked for a security check, and the fallback web channel did not sign in either. The reason is in the [custom_components.state_grid] lines of the Home Assistant log (server code and message) - paste them out and it becomes easy to locate"
+    },
+    "abort": {
+      "single_instance_allowed": "A State Grid instance already exists. Remove it before adding another"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "State Grid - Options",
+        "description": "Change the refresh interval, or update the password after changing it on State Grid (empty keeps the current one). A new password is verified through the App channel before it is saved.",
+        "data": {
+          "refresh_interval": "Refresh interval (hours, 12-48)",
+          "new_password": "New password (empty keeps current)",
+          "web_channel": "Web channel",
+          "email_account": "Alternate sign-in id (email, optional)",
+          "web_priority": "Prefer the web channel"
+        }
+      },
+      "device_verification": {
+        "title": "State Grid - New device check",
+        "description": "{sms_hint}",
+        "data": {
+          "verification_code": "SMS code (6 digits)"
+        }
+      }
+    },
+    "error": {
+      "invalid_interval": "Enter a whole number between 12 and 48",
+      "invalid_auth": "The new password was rejected. Check the password",
+      "cannot_connect": "Cannot reach the State Grid servers",
+      "rk001_rate_limit": "This identifier has used up its daily sign-in quota (RK001 rate limit). Try again after 00:00",
+      "app_login_failed": "The App channel could not verify this password. See the [custom_components.state_grid] lines in the log",
+      "no_account": "No running integration instance found. Try again or restart Home Assistant",
+      "new_device_required": "State Grid wants a one-time \"new device\" check, but the SMS could not be sent. Go back one step and submit your password again; if this keeps happening this phone number is being blocked and the integration cannot finish that step",
+      "invalid_verification_code": "The code is wrong or has expired. Go back one step and resubmit your password so State Grid sends a new SMS",
+      "captcha_required": "State Grid asked for a security check at this step (a slider or click captcha; the type code is RKxxx). That check has to be completed by Tencent's web widget, which the App interface cannot do here, so retrying won't make it go away. This is not a wrong password and not your network - the \"network timeout\" wording is the site's generic text for these codes",
+      "invalid_email": "That doesn't look like an email address; leave it empty to disable the alternate id"
+    }
+  },
+  "entity": {
+    "button": {
+      "refresh_now": {
+        "name": "Refresh now"
+      }
+    }
+  }
+}
